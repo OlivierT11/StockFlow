@@ -1,7 +1,0 @@
-node_modules
-dist
-.vs
-.git
-.gitignore
-Dockerfile
-npm-debug.log
