@@ -10,10 +10,10 @@ The backend is built with ASP.NET Core and .NET 10, using Entity Framework Core,
 ![Inventory dashboard 1](Media/readme_capture_1.png)
 
 ### Product list
-![Inventory dashboard 2](Media/readme_capture_1.png)
+![Inventory dashboard 2](Media/readme_capture_2.png)
 
 ### Stock movements
-![Products](Media/readme_capture_1.png)
+![Products](Media/readme_capture_3.png)
 
 ## Table of Contents
 
