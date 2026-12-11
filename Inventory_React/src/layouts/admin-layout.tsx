@@ -26,6 +26,9 @@ export function AdminLayout() {
     <div className="app">
       <aside className={`sidebar${menuOpen ? ' is-open' : ''}`}>
               <nav className="nav">
+                  <NavLink className="nav-link" to="/dashboard" onClick={closeMenu}>
+                    <span aria-hidden="true">◧</span><span className="nav-label">Tableau de bord</span>
+                  </NavLink>
                   <NavLink className="nav-link" to="/products" onClick={closeMenu}>
                     <span aria-hidden="true">▦</span><span className="nav-label">Produits</span>
                   </NavLink>

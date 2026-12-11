@@ -1399,6 +1399,17 @@ a.tile {
   gap: var(--sp-4);
 }
 
+.dash-grid > .metric-card:nth-child(3) {
+  border-color: #dc2626;
+  background: #fef2f2;
+}
+
+.dash-grid > .metric-card:nth-child(3) .label,
+.dash-grid > .metric-card:nth-child(3) .detail,
+.dash-grid > .metric-card:nth-child(3) .value {
+  color: #b91c1c;
+}
+
 .dash-grid-bottom {
   display: grid;
   grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);

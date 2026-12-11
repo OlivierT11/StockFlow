@@ -1,5 +1,6 @@
 using Inventory.Data;
 using Inventory.DTOs;
+using Inventory.Models;
 using Inventory.Repositories.Interfaces;
 using Inventory.Utils;
 using Microsoft.EntityFrameworkCore;
@@ -63,6 +64,7 @@ namespace Inventory.Repositories
             {
                 var products = _context.Products.AsNoTracking();
                 var lowStock = products.Where(p => p.Stock <= p.LowStockThreshold);
+                var since = DateTime.UtcNow.Date.AddDays(-29);
 
                 var dashboard = new DashboardDto
                 {
@@ -81,6 +83,18 @@ namespace Inventory.Repositories
                         .ThenByDescending(m => m.Id)
                         .Take(ListSize)
                         .Select(StockMovementProjections.ToResponseDto)
+                        .ToListAsync(linkedCts.Token),
+                    MovementsByDay = await _context.StockMovements
+                        .AsNoTracking()
+                        .Where(m => m.Date >= since)
+                        .GroupBy(m => m.Date.Date)
+                        .Select(g => new DailyMovementDto
+                        {
+                            Day = g.Key,
+                            In = g.Sum(m => m.Type == StockMovementType.In ? m.Quantity : 0),
+                            Out = g.Sum(m => m.Type == StockMovementType.Out ? m.Quantity : 0),
+                        })
+                        .OrderBy(d => d.Day)
                         .ToListAsync(linkedCts.Token),
                     GeneratedAtUtc = DateTime.UtcNow
                 };

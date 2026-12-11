@@ -2,8 +2,6 @@
 
 ## Portée des modifications
 
-- **Ne modifie que les fichiers explicitement désignés dans mon prompt.**
-- Si aucun fichier cible n’est indiqué, ne modifie aucun fichier : demande-moi lesquels cibler.
 - N’ajoute, ne supprime, ne renomme ou ne déplace aucun fichier sans mon autorisation explicite.
 - Si le correctif nécessaire semble exiger de toucher un fichier non autorisé, arrête-toi et demande mon accord avant de le modifier.
 
@@ -17,9 +15,6 @@
 ## Tests et commandes
 
 - **Pas de tests :** ne crée pas, ne modifie pas et ne lance pas de tests.
-- **Pas de build :** ne lance aucune commande de build ou de compilation.
-- N’exécute pas d’autres commandes susceptibles de modifier des fichiers.
-- Si une vérification semble nécessaire, demande mon autorisation avant de la lancer.
 
 ## Plan et réponse finale
 

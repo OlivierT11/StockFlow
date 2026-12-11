@@ -1,6 +1,7 @@
 import { Navigate, Route, Routes } from 'react-router';
 import { AdminLayout } from '../layouts/admin-layout.tsx';
 import { LoginPage } from '../auth/LoginPage.tsx';
+import { DashboardPage } from '../pages/dashboard/DashboardPage.tsx';
 import { ProductsPage } from '../pages/products/ProductListPage.tsx';
 import { StockMovementsPage } from '../pages/stock-movements/StockMovementPage.tsx';
 import { CategoriesPage } from '../pages/categories/CategoriesPage.tsx';
@@ -15,7 +16,8 @@ export default function App() {
 
       <Route element={<AuthGuard />}>
         <Route path="/" element={<AdminLayout />}>
-          <Route index element={<Navigate to="/products" replace />} />
+          <Route index element={<Navigate to="/dashboard" replace />} />
+          <Route path="dashboard" element={<DashboardPage />} />
           <Route path="products" element={<ProductsPage />} />
           <Route path="stock-movements" element={<StockMovementsPage />} />
           <Route path="categories" element={<CategoriesPage />} />

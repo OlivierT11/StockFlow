@@ -4,8 +4,20 @@ A lightweight RESTful API for managing products and inventory.
 
 The backend is built with ASP.NET Core and .NET 10, using Entity Framework Core, SQL Server, JWT authentication, in-memory caching, and health checks. The project also includes a React and TypeScript frontend designed as a single-page application.
 
+## Screenshots
+
+### Dashboard
+![Inventory dashboard 1](Media/readme_capture_1.png)
+
+### Product list
+![Inventory dashboard 2](Media/readme_capture_1.png)
+
+### Stock movements
+![Products](Media/readme_capture_1.png)
+
 ## Table of Contents
 
+- [Screenshots](#screenshots)
 - [Features](#features)
 - [Architecture](#architecture)
 - [Technology Stack](#technology-stack)
