@@ -37,7 +37,7 @@ export function ProductsPage() {
 
           setProducts(response.products);
           setTotalPages(response.totalPages);
-          setCurrentPage(response.currentPage);
+          setCurrentPage(1);
         } catch (error) {
           if (!ignore) {
             console.error("Erreur lors du chargement des produits :", error);
@@ -57,7 +57,7 @@ export function ProductsPage() {
         const response = await productsApi.getWithPager(pageNumber, pageSize);
         setProducts(response.products);
         setTotalPages(response.totalPages);
-        setCurrentPage(response.currentPage);
+        setCurrentPage(pageNumber);
       } catch (error) {
         console.error("Erreur lors du chargement des produits :", error);
       }
@@ -146,8 +146,6 @@ export function ProductsPage() {
             aria-labelledby="create-product-title"
             onClick={(event) => event.stopPropagation()}
           >
-            <h2 id="create-product-title">Nouveau produit</h2>
-
             <ProductCreate
               onClose={closeCreateModal}
               onProductCreated={handleProductCreated}

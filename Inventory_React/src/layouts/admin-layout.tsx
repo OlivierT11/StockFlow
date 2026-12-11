@@ -25,11 +25,19 @@ export function AdminLayout() {
   return (
     <div className="app">
       <aside className={`sidebar${menuOpen ? ' is-open' : ''}`}>
-              <nav>
-                  <NavLink to="/products" onClick={closeMenu}>Produits</NavLink>
-                  <NavLink to="/stock-movements" onClick={closeMenu}>Mouvements de stock</NavLink>
-                  <NavLink to="/categories" onClick={closeMenu}>Catégories</NavLink>
-                  <NavLink to="/warehouses" onClick={closeMenu}>Entrepôts</NavLink>
+              <nav className="nav">
+                  <NavLink className="nav-link" to="/products" onClick={closeMenu}>
+                    <span aria-hidden="true">▦</span><span className="nav-label">Produits</span>
+                  </NavLink>
+                  <NavLink className="nav-link" to="/stock-movements" onClick={closeMenu}>
+                    <span aria-hidden="true">↕</span><span className="nav-label">Mouvements de stock</span>
+                  </NavLink>
+                  <NavLink className="nav-link" to="/categories" onClick={closeMenu}>
+                    <span aria-hidden="true">◫</span><span className="nav-label">Catégories</span>
+                  </NavLink>
+                  <NavLink className="nav-link" to="/warehouses" onClick={closeMenu}>
+                    <span aria-hidden="true">⌂</span><span className="nav-label">Entrepôts</span>
+                  </NavLink>
               </nav>
       </aside>
 

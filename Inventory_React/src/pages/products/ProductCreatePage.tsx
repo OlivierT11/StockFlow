@@ -1,13 +1,9 @@
 import { useEffect, useState } from "react";
-import { API_BASE_URL } from '../../shared/api-base-url';
+import { categoriesApi } from '../../api/categories-api';
 import { productsApi } from '../../api/products-api';
+import type { Category } from '../../features/category.types.tsx';
 
-
-interface Category {
-  id: number;
-  name: string;
-}
-
+// 
 interface ProductPayload {
   name: string;
   categoryId: number;
@@ -51,28 +47,25 @@ export function ProductCreate({
   const [loading, setLoading] = useState(false);
 
   useEffect(() => {
-    const controller = new AbortController();
+    let ignore = false;
 
     async function loadCategories() {
       try {
-        const response = await fetch(`${API_BASE_URL}/categories`, {
-          signal: controller.signal,
-        });
-
-        if (!response.ok) {
-          throw new Error(`Échec du chargement des catégories (${response.status})`);
+        const data = await categoriesApi.getAll();
+        if (!ignore) {
+          setCategories(data);
         }
-
-        setCategories((await response.json()) as Category[]);
       } catch (error) {
-        if (!controller.signal.aborted) {
+        if (!ignore) {
           console.error("Erreur lors du chargement des catégories :", error);
         }
       }
     }
 
     void loadCategories();
-    return () => controller.abort();
+    return () => {
+      ignore = true;
+    };
   }, []);
 
     function isInvalid(field: FieldName): boolean {

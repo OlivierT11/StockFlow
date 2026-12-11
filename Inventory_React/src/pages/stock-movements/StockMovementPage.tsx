@@ -93,8 +93,6 @@ export function StockMovementsPage() {
                         aria-labelledby="create-movement-title"
                         onClick={(event) => event.stopPropagation()}
                     >
-                        <h2 id="create-movement-title">Nouveau mouvement</h2>
-
                         <StockMovementCreate
                             onClose={() => setIsCreateModalOpen(false)}
                             onMovementCreated={handleMovementCreated}
