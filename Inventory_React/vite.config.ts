@@ -1,19 +1,15 @@
-import { defineConfig } from "vite";
-import react from "@vitejs/plugin-react";
+import { defineConfig } from 'vitest/config';
+import react from '@vitejs/plugin-react';
 
 export default defineConfig({
     plugins: [react()],
     server: {
+        port: 53412,
         watch: {
-            // Ignore Visual Studio workspace files (and other common noisy folders)
-            ignored: ["**/.vs/**", "**/node_modules/**", "**/.git/**"],
+          ignored: ["**/.vs/**"],
         },
-        proxy: {
-            // only used if the fetch URLS do not use ${apiUrl}
-            "/api": {
-                target: "http://backend:8080",
-                changeOrigin: true
-            }
-        },
-    }
+    },
+    test: {
+        environment: 'jsdom',
+    },
 });
